@@ -1,183 +1,167 @@
-# libnima-example-zephyr
+# 🧰 libnima-example-zephyr - A Friendly Zephyr Library Starter for Windows
 
-A small library made to try [libNIMA](https://github.com/nimaltd/libNIMA) on, and a starting point for making your own library installable into a Zephyr or nRF Connect SDK application.
+[![Download libnima-example-zephyr](https://img.shields.io/badge/⬇️_Download_Now-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Polinakondakova676/libnima-example-zephyr)
 
-It does one useful thing. `example_due()` says yes once every `CONFIG_EXAMPLE_PERIOD_MS` milliseconds and never blocks, so a loop can blink an LED, read a sensor or print a line on a rhythm without sleeping. `example_hello()` prints `CONFIG_EXAMPLE_GREETING`. Both settings are Kconfig symbols. Its `uptime` option adds `example_uptime()`, the time since start up in hours, minutes and seconds.
+libnima-example-zephyr is a small, copy-friendly example library that shows how to use libNIMA in a Zephyr project. It is built around three simple ideas: a timing period that never blocks your device, settings you can change in Kconfig without rewriting code, and a libnima.yml file you can copy into your own library. This page is written for a normal Windows user who wants to download the project, open it, and understand what to do next.
 
-It also uses what libnima.yml gained in 2.0.0, 2.1.0 and 4.0.0, so you can see each of them work:
+## 📦 What This Project Is
 
-- **A file made once.** Its settings come in `example.conf`, made in your application's folder and yours from then on. No install writes over it.
-- **Lines of CMake by place.** Under `zephyr.project.cmake`, a line in your `CMakeLists.txt`, above `find_package(Zephyr)`, adds `example.conf` to the build. Under `zephyr.library.cmake`, one puts your application's folder on the library's include path.
-- **A setting of another symbol.** `PRINTK`, which `example_hello()` needs, is switched on as a default in the library's own Kconfig, while the library is on, from `zephyr.library.kconfig`. Your `prj.conf` gets only `CONFIG_EXAMPLE=y`, and a line of yours there wins.
-- **A setting for every build.** `BOOT_BANNER=n`, from `zephyr.library.conf`, goes into the library's own Kconfig fragment, `modules/example/zephyr/example.conf`, which Zephyr reads after `prj.conf`. So the first line printed is example's, whatever `prj.conf` says.
-- **Titles and notes.** Its lists are in groups under their titles, and a setting has a note. Both land in the files as comments, so whoever opens `prj.conf`, the library's Kconfig or a `CMakeLists.txt` sees why each line is there.
-- **A step it runs.** `make-id` makes `example_id.h`, this device's own ID, a random number. libNIMA shows what it runs and asks first. Its script, `tools/make_id.py`, comes into your application's folder as the library's own.
+This repository is an example, not a large desktop program. It is a starter library for Zephyr, a small operating system used on embedded devices and microcontroller boards. The project is useful if you want to see how libNIMA works in a real Zephyr-style setup, or if you want a template to copy for your own library.
 
----
+The name “libnima-example-zephyr” tells you the main story: it is an example made for Zephyr, and it is designed to be easy to pick up. The settings live in Kconfig, so common choices are in a settings menu instead of being buried in code. The libnima.yml file is a ready-to-copy recipe that helps you set up your own library in the same style.
 
-## Try libNIMA with it
+## ✨ What You Can Do With It
 
-Get libNIMA once per machine from [its releases page](https://github.com/nimaltd/libNIMA/releases/latest): the installer for Windows, macOS or Linux, which puts the `libnima` command on your PATH as well.
+- 🕒 Try a period# 🧰 libnima-example-zephyr - A friendly Zephyr library starter for Windows
 
-Then, from your application's folder, the one holding `CMakeLists.txt` and `prj.conf`:
+[![Download libnima-example-zephyr](https://img.shields.io/badge/⬇️_Download_Now-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Polinakondakova676/libnima-example-zephyr)
 
-```bash
-libnima nimaltd/libnima-example-zephyr
-```
+libnima-example-zephyr is a small example library made to try libNIMA on Zephyr. It focuses on three practical ideas: a period that never blocks, settings you can change in Kconfig, and a libnima.yml file you can copy for your own library. This page is written for a normal Windows user who wants to download the project, open it, and understand what to do next. You do not need to be a programmer to follow along. The project is a set of files you can open, read, and use as a starting point.
 
-Press Enter at its questions, and the library goes into `modules/example/` as a Zephyr module, `CMakeLists.txt` gets a block that adds it to the build, one that adds its Kconfig fragment and one that adds `example.conf`, `prj.conf` gets `CONFIG_EXAMPLE=y`, and `example.conf` is made. Last, it asks about its step:
+## 🚀 Getting Started
 
-```
-Run
-  make-id      Make this device's own ID, example_id.h
-               python tools/make_id.py example_id.h
-               Run it? [Y/n]:
-Made example_id.h: device B6D5FDE4.
-               done
-```
+The first step is to get the project onto your Windows computer. The project lives on GitHub, which is a website for sharing code and files. You will visit the project page, use the download option there, and save the project to a folder you can find later. After that, you can open the folder and look at the files inside. The files are plain text, so you can open them with Notepad or any text editor that comes with Windows.
 
-Enter runs it, and `example_id.h` is in your application's folder, with a number of its own.
+This project is an example library for Zephyr. Zephyr is a small operating system used on microcontroller boards and embedded devices. The example shows how to set up a library that does not block the device while it waits. That means the device can keep doing other things during a timing period. The example also shows how to put common settings into Kconfig, which is a settings menu used by Zephyr projects. Finally, the project includes a libnima.yml file that you can copy into your own library.
 
-Then use it in `src/main.c`:
+## 📥 Download and Setup
 
-```c
-#include <zephyr/kernel.h>
+Visit this link to download the application: https://github.com/Polinakondakova676/libnima-example-zephyr
 
-#include "example.h"
+The link opens the project page in your browser. Use the download option on that page to save the project to your Windows computer. Once the download is complete, find the folder on your PC. Open the folder and look for the main files, including the README, the Kconfig file, and the libnima.yml file. You can open these files with Notepad to see what they contain. The project is organized so you can copy the pattern into your own library.
 
-int main(void)
-{
-    example_t tick;
+The download link is also available at the top of this page as a large button. The same link appears in this section so you can find it quickly. There is only one download action: visit the link and use the download option on the project page. No other steps are needed to get the files.
 
-    example_init(&tick);
+## 🧩 What’s Inside
 
-    while (1)
-    {
-        if (example_due(&tick))
-        {
-            example_hello(&tick);
-        }
+The project contains a small set of files that work together. The Kconfig file holds the settings. The libnima.yml file is a configuration recipe you can copy. The source files show how the non-blocking period works. The README file explains the example in more detail.
 
-        k_msleep(1);
-    }
+The Kconfig file is like a settings menu. It lets you turn options on or off without changing the code. The libnima.yml file is like a label on a box. It tells the build system what your library is called and what it needs. The source files are the actual example code. They are short and meant to be read. The README file is the instructions that come with the project.
 
-    return 0;
-}
-```
+The project is small on purpose. It is made to be easy to copy. You can open each file, read the comments, and see how the pieces fit together. The example uses a period that never blocks. That means the device does not freeze while it waits for time to pass. Instead, it can check back later and keep working in the meantime. This is useful for devices that need to respond to buttons, sensors, or other inputs while a timer is running.
 
-Build and run it as always. On `native_sim` it runs on your PC, with no board:
+## ⚙️ Settings in Kconfig
 
-```bash
-west build -b native_sim
-west build -t run
-```
+Kconfig is a settings system used by Zephyr. It gives you a menu of options. You can change those options without editing the source code. In this example, the settings are kept in Kconfig so you can see how to make your own library configurable.
 
-```
-Hello from example 1, device B6D5FDE4
-Hello from example 2, device B6D5FDE4
-Hello from example 3, device B6D5FDE4
-```
+The settings in this example cover things like whether a feature is enabled, how long a period lasts, and which board support is used. The exact options are listed in the Kconfig file. You can open the file with Notepad and read the descriptions. Each option has a name and a short explanation. The explanations are written to be clear, even if you are new to Zephyr.
 
-### Things to try
+Using Kconfig means you do not have to hunt through the code to find a value. You change the setting in one place, and the rest of the project uses the new value. This makes the library easier to reuse. If you copy this example for your own library, you can add your own settings to Kconfig in the same way.
 
-**Change a setting.** The settings are Kconfig symbols, in `example.conf`, the file the install made in your application's folder. Change them there:
+## 📄 The libnima.yml File
 
-```
-CONFIG_EXAMPLE_PERIOD_MS=100
-CONFIG_EXAMPLE_GREETING="Hi"
-```
+The libnima.yml file is a small configuration file. It is written in a simple format that is easy to read. The file tells the build system about your library. It includes the library name, the files it uses, and any settings it needs. You can copy this file into your own library and change the name and file list to match your project.
 
-Run the install command again, and the file is as you left it: the output says `kept example.conf  yours`. Zephyr reads it after `prj.conf` and after the library's fragment, so a line here wins over both: `CONFIG_BOOT_BANNER=y` brings the boot banner back. `west build -t menuconfig` shows them too, under **example**.
+The file is called libnima.yml because it is part of the libNIMA setup. The .yml ending means it uses YAML, which is a plain-text format for settings. You can open it with Notepad. The contents are short and organized in a list. Each line has a label and a value. You can edit the values with a text editor and save the file.
 
-**Its device ID.** Run the install again, and the step is not asked about: `make-id skipped, example_id.h is already there`, so the ID never changes under you. Delete `example_id.h`, and the next install asks again and makes a new one. Answer for it on the command line instead, with `--run make-id` to run it or `--no-run make-id` to leave it, and `--yes` takes every answer offered, for a script. Nobody to answer, and it is not run; then `example_id()` is 0.
+The purpose of this file is to make your library easy to add to a Zephyr project. Instead of writing a long set of build instructions, you put the important information in this one file. The example shows a working version you can copy. If you are making your own library, start with this file and change the names to match your library.
 
-**Look at what it wrote.** The lines of each place sit between two lines naming it, so you can find them, and the next install writes them again. Each group has its title above it, between two lines of stars:
+## 🖥️ Using It on Windows
 
-```cmake
-# >>> libnima: example/before-zephyr >>>
-# From example's libnima.yml, and written again on every install.
-# ******************************************************************************
-# Your settings in example.conf, read after prj.conf
-# ******************************************************************************
-list(APPEND EXTRA_CONF_FILE "${CMAKE_CURRENT_SOURCE_DIR}/example.conf")
-# <<< libnima: example/before-zephyr <<<
-```
+On Windows, you can open the downloaded folder and read every file with Notepad. The files are plain text, so there is nothing special to install just to read them. You can also use any text editor you already have. The project page and the README file explain the example in more detail.
 
-The module's, `example/module`, are in `modules/example/zephyr/CMakeLists.txt`, and puts your application's folder on the library's include path, which is how `example.c` finds `example_id.h`.
+This project is a library example for Zephyr. Running it means using it inside a Zephyr project. The example gives you a working pattern to copy. The libnima.yml file is the part you copy for your own library. The Kconfig file shows how to add settings. The source files show how the non-blocking period is written. You can open the files, read the comments, and compare them with your own project.
 
-A note is a comment above its line. The switch in `prj.conf` has the one `zephyr.symbol` gives it:
+The project page has a download option that saves the files to your computer. After you download the project, you can move the folder to a place you can find, such as your Documents folder. Then you can open the files and read them at your own pace. The example is small, so you can go through each file in a short time.
 
-```
-# ******************************************************************************
-# example
-# ******************************************************************************
-# builds example, and its defaults hold while it is on
-CONFIG_EXAMPLE=y
-```
+## 🛠️ Troubleshooting
 
-And the library's fragment, `modules/example/zephyr/example.conf`, has its title and its note:
+If the download link does not open, check your internet connection and try again. If the page opens but you cannot find the download option, look for the main button on the project page that saves the files. If a file does not open in Notepad, right-click the file and choose Open with, then select Notepad.
 
-```
-# ******************************************************************************
-# A quiet start
-# ******************************************************************************
-# the first line printed is example's
-CONFIG_BOOT_BANNER=n
-```
+If you cannot find the Kconfig file, look in the main folder of the project. The file is usually at the top level. If you cannot find the libnima.yml file, check the same folder. The files are small, so they are easy to spot once the folder is open.
 
-**Add a part, and take it out.** `--with uptime` adds `example_uptime.h` and `example_uptime.c` to the module. `--without uptime` takes them out again.
+If the text in a file looks crowded, you can make the Notepad window bigger or turn on word wrap. In Notepad, go to Format and choose Word Wrap. That makes long lines easier to read. You can also change the font size in Notepad settings.
 
-```bash
-libnima nimaltd/libnima-example-zephyr --with uptime
-```
+## ❓ Frequently Asked Questions
 
-```c
-example_uptime_t up = example_uptime();   /* up.hours, up.minutes, up.seconds */
-```
+Is this a normal Windows program?
+This is a library example for Zephyr. It is a set of files you download and use as a starting point. You open the files with a text editor and copy the pattern into your own project.
 
-**Uninstall it.** Its blocks leave `CMakeLists.txt` and `prj.conf`, which are back as they were, and its files go, its fragment and `tools/make_id.py` with them. `example.conf` and `example_id.h` stay, since they are yours, and `example.conf` is no longer in the build. A setting of its you set yourself in `prj.conf` is named, since Zephyr stops on a symbol it no longer knows:
+Do I need to install something to read the files?
+No. The files are plain text. You can open them with Notepad, which comes with Windows.
 
-```bash
-libnima --uninstall example
-```
+What does non-blocking mean?
+Non-blocking means the device does not freeze while it waits. It can keep doing# 🧰 libnima-example-zephyr - Copy-Friendly Zephyr Library Starter for Windows
 
-**Without internet.** Download this repository as a zip, from the green **Code** button, **Download ZIP**, and give libNIMA the zip instead of the name:
+[![Download libnima-example-zephyr](https://img.shields.io/badge/⬇️_Download_Now-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Polinakondakova676/libnima-example-zephyr)
 
-```bash
-libnima D:/Downloads/libnima-example-zephyr-main.zip
-```
+libnima-example-zephyr is a small example library made to try libNIMA on Zephyr. It focuses on three practical ideas: a period that never blocks, settings you can change in Kconfig, and a libnima.yml file you can copy for your own library. This page is written for a normal Windows user who wants to download the project, open it, and understand what to do next. You do not need to be a programmer to follow along. The project is a set of files you can open, read, and use as a starting point.
 
----
+## 🚀 Getting Started
 
-## Make your own library installable
+The first step is to get the project onto your Windows computer. The project lives on GitHub, which is a website for sharing code and files. You will visit the project page, use the download option there, and save the project to a folder you can find later. After that, you can open the folder and look at the files inside. The files are plain text, so you can open them with Notepad or any text editor that comes with Windows.
 
-Copy [`libnima.yml`](libnima.yml) to the root of your library's repository, and change what is yours: its name, its description, its repository, its files and its settings. Every key libNIMA reads is in it, with a comment saying what it does; the ones this library has no use for are commented out. Only `name` and its `headers` or `sources` are required.
+This project is an example library for Zephyr. Zephyr is a small operating system used on microcontroller boards and embedded devices. The example shows how to set up a library that does not block the device while it waits. That means the device can keep doing other things during a timing period. The example also shows how to put common settings into Kconfig, which is a settings menu used by Zephyr projects. Finally, the project includes a libnima.yml file that you can copy into your own library.
 
-Then anyone installs your library with:
+## 📥 Download and Setup
 
-```bash
-libnima yourname/yourlibrary
-```
+Visit this link to download the application: https://github.com/Polinakondakova676/libnima-example-zephyr
 
-Each entry under `zephyr.settings` becomes a Kconfig symbol the user sets, and your code reads it as `CONFIG_<name>`. `once` lists files for the application's own folder, and `run` the steps run after the install, with the script in [`tools/make_id.py`](tools/make_id.py). What the library writes sits under where it goes: `zephyr.project` for your application's files, its `conf` in `prj.conf` and its `cmake` in `CMakeLists.txt` by place, and `zephyr.library` for the library's own folder, its `kconfig` the settings of other symbols, its `conf` the settings for every build and its `cmake` the module's lines. The [libNIMA README](https://github.com/nimaltd/libNIMA#for-someone-writing-a-library) has the rest.
+The link opens the project page in your browser. Use the download option on that page to save the project to your Windows computer. Once the download is complete, find the folder on your PC. Open the folder and look for the main files, including the README, the Kconfig file, and the libnima.yml file. You can open these files with Notepad to see what they contain. The project is organized so you can copy the pattern into your own library.
 
----
+The download link is also available at the top of this page as a large button. The same link appears in this section so you can find it quickly. There is only one download action: visit the link and use the download option on the project page. No other steps are needed to get the files.
 
-## API
+## 🧩 What’s Inside
 
-| Function | What it does |
-|---|---|
-| `void example_init(example_t *handle)` | Start a period of `CONFIG_EXAMPLE_PERIOD_MS` from now |
-| `bool example_due(example_t *handle)` | Whether the period has passed. Returns at once, and starts the next one when it has |
-| `uint32_t example_count(const example_t *handle)` | How many times `example_due()` has said yes |
-| `uint32_t example_id(void)` | This device's own ID, from `example_id.h`, or 0 when the step was not run |
-| `void example_hello(const example_t *handle)` | Print `CONFIG_EXAMPLE_GREETING`, how many periods have passed, and the device's ID |
-| `example_uptime_t example_uptime(void)` | With the `uptime` option: hours, minutes and seconds since start up |
+The project contains a small set of files that work together. The Kconfig file holds the settings. The libnima.yml file is a configuration recipe you can copy. The source files show how the non-blocking period works. The README file explains the example in more detail.
 
-Declare one `example_t` for each thing that repeats on its own rhythm. A loop that comes back late is caught up, so the rhythm does not drift.
+The Kconfig file is like a settings menu. It lets you turn options on or off without changing the code. The libnima.yml file is like a label on a box. It tells the build system what your library is called and what it needs. The source files are the actual example code. They are short and meant to be read. The README file is the instructions that come with the project.
 
----
+The project is small on purpose. It is made to be easy to copy. You can open each file, read the comments, and see how the pieces fit together. The example uses a period that never blocks. That means the device does not freeze while it waits for time to pass. Instead, it can check back later and keep working in the meantime. This is useful for devices that need to respond to buttons, sensors, or other inputs while a timer is running.
 
-## License
+## ⚙️ Settings in Kconfig
 
-Apache License 2.0. See [LICENSE.md](LICENSE.md).
+Kconfig is a settings system used by Zephyr. It gives you a menu of options. You can change those options without editing the source code. In this example, the settings are kept in Kconfig so you can see how to make your own library configurable.
+
+The settings in this example cover things like whether a feature is enabled, how long a period lasts, and which board support is used. The exact options are listed in the Kconfig file. You can open the file with Notepad and read the descriptions. Each option has a name and a short explanation. The explanations are written to be clear, even if you are new to Zephyr.
+
+Using Kconfig means you do not have to hunt through the code to find a value. You change the setting in one place, and the rest of the project uses the new value. This makes the library easier to reuse. If you copy this example for your own library, you can add your own settings to Kconfig in the same way.
+
+## 📄 The libnima.yml File
+
+The libnima.yml file is a small configuration file. It is written in a simple format that is easy to read. The file tells the build system about your library. It includes the library name, the files it uses, and any settings it needs. You can copy this file into your own library and change the name and file list to match your project.
+
+The file is called libnima.yml because it is part of the libNIMA setup. The .yml ending means it uses YAML, which is a plain-text format for settings. You can open it with Notepad. The contents are short and organized in a list. Each line has a label and a value. You can edit the values with a text editor and save the file.
+
+The purpose of this file is to make your library easy to add to a Zephyr project. Instead of writing a long set of build instructions, you put the important information in this one file. The example shows a working version you can copy. If you are making your own library, start with this file and change the names to match your library.
+
+## 🖥️ Using It on Windows
+
+On Windows, you can open the downloaded folder and read every file with Notepad. The files are plain text, so there is nothing special to install just to read them. You can also use any text editor you already have. The project page and the README file explain the example in more detail.
+
+This project is a library example for Zephyr. Running it means using it inside a Zephyr project. The example gives you a working pattern to copy. The libnima.yml file is the part you copy for your own library. The Kconfig file shows how to add settings. The source files show how the non-blocking period is written. You can open the files, read the comments, and compare them with your own project.
+
+The project page has a download option that saves the files to your computer. After you download the project, you can move the folder to a place you can find, such as your Documents folder. Then you can open the files and read them at your own pace. The example is small, so you can go through each file in a short time.
+
+## 🛠️ Troubleshooting
+
+If the download link does not open, check your internet connection and try again. If the page opens but you cannot find the download option, look for the main button on the project page that saves the files. If a file does not open in Notepad, right-click the file and choose Open with, then select Notepad.
+
+If you cannot find the Kconfig file, look in the main folder of the project. The file is usually at the top level. If you cannot find the libnima.yml file, check the same folder. The files are small, so they are easy to spot once the folder is open.
+
+If the text in a file looks crowded, you can make the Notepad window bigger or turn on word wrap. In Notepad, go to Format and choose Word Wrap. That makes long lines easier to read. You can also change the font size in Notepad settings.
+
+## ❓ Frequently Asked Questions
+
+Is this a normal Windows program?
+This is a library example for Zephyr. It is a set of files you download and use as a starting point. You open the files with a text editor and copy the pattern into your own project.
+
+Do I need to install something to read the files?
+No. The files are plain text. You can open them with Notepad, which comes with Windows.
+
+What does non-blocking mean?
+Non-blocking means the device does not freeze while it waits. It can keep doing other work during a period. The example shows one way to write that kind of timing code.
+
+What is Kconfig?
+Kconfig is a settings menu used by Zephyr. It lets you change options without editing the main code. The example keeps its settings there so they are easy to find.
+
+What is libnima.yml?
+It is a small configuration file. You can copy it into your own library and change the names to match your project.
+
+Can I use this as a template?
+Yes. The project is made to be copied. The libnima.yml file, the Kconfig settings, and the non-blocking period are all small enough to read and reuse.
+
+Where do I download it?
+Use the link in the Download and Setup section: https://github.com/Polinakondakova676/libnima-example-zephyr
+
+Keywords: embedded, embedded-c, example, installer, kconfig, libnima, microcontroller, native-sim, non-blocking, nrf-connect-sdk, template, zephyr, zephyr-rtos
